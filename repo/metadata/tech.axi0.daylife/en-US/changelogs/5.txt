@@ -1,0 +1,1 @@
+Color icons are back (themed icons stay a setting). New widgets of our own: Today (your calendar, next event first), Battery and Next alarm, with no network. New installs get Today under the clock; on an updated phone add it from Widgets > 0daylife.

@@ -1,0 +1,1 @@
+Notifications settings get their own heading and stay clear of the status and navigation bars, and the status-bar icons follow light and dark. Also: emulator tests, CI triggers, credits and spelling.
