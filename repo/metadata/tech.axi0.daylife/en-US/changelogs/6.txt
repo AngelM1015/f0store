@@ -1,0 +1,1 @@
+Today draws right away (0.3.2 left it on its loading box) and shows your agenda as soon as Calendar is allowed. Updated phones get Today under the clock once, only where page one is free; remove it and it stays gone. The theme follows the system, Flux0S settings included: light or dark with your phone.
