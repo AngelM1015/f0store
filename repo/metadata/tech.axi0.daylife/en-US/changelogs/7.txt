@@ -1,0 +1,1 @@
+Today stays Today: in 0.3.3 the box under the clock sometimes showed the Next alarm time and countdown instead of your day, until its next refresh. Today, Battery and Next alarm now each draw only their own content.
