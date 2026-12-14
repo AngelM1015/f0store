@@ -7,9 +7,11 @@
 # by id, anchored to its row's name text.
 #
 # Maestro's rightOf is coordinate-only, so it would match every row's toggle; the row is
-# therefore scoped vertically too. The F-Droid toggle is rightOf and below its own name
-# and above the "F-Droid Archive" name; the IzzyOnDroid toggle is rightOf and below its
-# own name (it is the last row, so nothing else lies below it).
+# therefore scoped vertically too. Text selectors are full-string regexes: the F-Droid
+# toggle is rightOf and below its own name and above the "F-Droid Archive" name; the
+# IzzyOnDroid toggle is rightOf and below its own name (it is the last row, so nothing
+# else lies below it; the anchor needs the trailing wildcard because the row's full name
+# is "IzzyOnDroid F-Droid repository").
 appId: tech.axi0.f0store
 ---
 - launchApp
@@ -24,8 +26,8 @@ appId: tech.axi0.f0store
 - waitForAnimationToEnd
 - tapOn:
     id: repository_state
-    rightOf: "^IzzyOnDroid"
-    below: "^IzzyOnDroid"
+    rightOf: "IzzyOnDroid.*"
+    below: "IzzyOnDroid.*"
 - waitForAnimationToEnd
 - takeScreenshot: 00a-repositories-enabled
 - back
