@@ -87,7 +87,7 @@ data class Repository(
             )
         }
 
-        // F0Store: the community repositories we ship with, then our own. Others can be added by link.
+        // F0Store: our own repository on by default; the community ones are opt-in. Others can be added by link.
         val defaultRepositories = listOf(
             defaultRepository(
                 address = "https://f-droid.org/repo",
@@ -95,7 +95,7 @@ data class Repository(
                 description = "The official F-Droid Free Software repos" +
                     "itory. Everything in this repository is always buil" +
                     "t from the source code.",
-                enabled = true,
+                enabled = false,
                 fingerprint = "43238D512C1E5EB2D6569F4A3AFBF5523418B82E0A3ED1552770ABB9A9C9CCAB",
             ),
             defaultRepository(
@@ -114,7 +114,7 @@ data class Repository(
                     " from the responsible repositories. At thi" +
                     "s moment I cannot give guarantees on regular updates" +
                     " for all of them, though most are checked multiple times a week.",
-                enabled = true,
+                enabled = false,
                 fingerprint = "3BF0D6ABFEAE2F401707B6D966BE743BF0EEE49C2561B9BA39073711F628937A",
             ),
             defaultRepository(

@@ -1,0 +1,22 @@
+# F0Store ships with only its own repository enabled. The catalog/browse/update flows
+# need the community repos, so this test turns F-Droid and IzzyOnDroid on here. Tapping a
+# row's state toggles it and triggers that repo's sync. The list is ordered enabled-first,
+# then by insertion, so with F0Store alone enabled:
+#   index 0 = F0Store, index 1 = F-Droid, index 2 = F-Droid Archive, index 3 = IzzyOnDroid.
+# F-Droid is enabled first; it moves into the enabled block, leaving IzzyOnDroid at index 3.
+appId: tech.axi0.f0store
+---
+- launchApp
+- tapOn: "More options"
+- tapOn: "Repositories"
+- waitForAnimationToEnd
+- tapOn:
+    id: repository_state
+    index: 1
+- waitForAnimationToEnd
+- tapOn:
+    id: repository_state
+    index: 3
+- waitForAnimationToEnd
+- pressBack
+- takeScreenshot: 00a-repositories-enabled
