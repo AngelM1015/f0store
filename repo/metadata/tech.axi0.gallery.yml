@@ -1,0 +1,28 @@
+Categories:
+  - Photography
+License: GPL-3.0-only
+AuthorName: axi0
+WebSite: https://axi0.tech
+SourceCode: https://github.com/AngelM1015/FossifyGallery
+IssueTracker: https://github.com/AngelM1015/FossifyGallery/issues
+Name: axi0 Gallery
+Summary: A privacy-respecting photo and video gallery, re-themed for axi0.
+Description: |
+  axi0 Gallery — a photo and video gallery for your device, re-themed for axi0.
+
+  axi0 Gallery is a fork of Fossify Gallery, a privacy-respecting gallery and media
+  organizer. It browses your camera roll and folders, offers a basic and advanced editor
+  (crop, rotate, draw, flip), slideshow, wallpaper setting, favorites, and folder
+  include/exclude/hide controls — all on-device, with no ads, no trackers, and no account.
+
+  Upstream credit
+    axi0 Gallery is a fork of Fossify Gallery (https://github.com/FossifyOrg/Gallery), licensed GPL-3.0-only. The upstream code is © its authors and stays under GPL-3.0-only; we did not write it. See the upstream LICENSE / NOTICE / source.
+
+  Axi0 modifications
+    Changes © 2026 axi0, All Rights Reserved. Re-themed to the axi0 design tokens (#f6a04d accent, axi0 dark/light surfaces and type); new applicationId tech.axi0.gallery; axi0 launcher icon and splash; "axi0 Gallery" label; axi0 branding in About/attribution. Only our lines carry this notice.
+
+  Built on Fossify Gallery from https://github.com/FossifyOrg/Gallery (GPL-3.0-only); the licenses of every part are listed in the app.
+AutoUpdateMode: ND
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1
+ArchivePolicy: 0
