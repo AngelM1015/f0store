@@ -1,0 +1,33 @@
+# F0Store ships with only its own repository enabled. The catalog/browse/update flows
+# need the community repos, so this test turns F-Droid and IzzyOnDroid on here.
+#
+# repository_item.xml lays out each row as: icon | name + description | state check-icon.
+# The check-icon (id: repository_state) sits to the RIGHT of the repository name, and
+# tapping the row itself navigates to the repo details, so the toggle must be targeted
+# by id, anchored to its row's name text.
+#
+# Maestro's rightOf is coordinate-only, so it would match every row's toggle; the row is
+# therefore scoped vertically too. Text selectors are full-string regexes: the F-Droid
+# toggle is rightOf and below its own name and above the "F-Droid Archive" name; the
+# IzzyOnDroid toggle is rightOf and below its own name (it is the last row, so nothing
+# else lies below it; the anchor needs the trailing wildcard because the row's full name
+# is "IzzyOnDroid F-Droid repository").
+appId: tech.axi0.f0store
+---
+- launchApp
+- tapOn: "More options"
+- tapOn: "Repositories"
+- waitForAnimationToEnd
+- tapOn:
+    id: repository_state
+    rightOf: "^F-Droid$"
+    below: "^F-Droid$"
+    above: "^F-Droid Archive$"
+- waitForAnimationToEnd
+- tapOn:
+    id: repository_state
+    rightOf: "IzzyOnDroid.*"
+    below: "IzzyOnDroid.*"
+- waitForAnimationToEnd
+- takeScreenshot: 00a-repositories-enabled
+- back

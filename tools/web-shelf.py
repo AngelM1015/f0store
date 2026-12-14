@@ -204,18 +204,19 @@ apksigner verify --print-certs {E(apk)}</code></pre>
   </ul>
 
   <h2>The repositories F0Store ships with, and what each receives</h2>
+  <p>F0Store turns on exactly one repository by default — ours — and offers the upstream repositories as opt-in.</p>
   <div class="wrap">
     <table>
       <thead><tr><th scope="col">Repository</th><th scope="col">Address</th><th scope="col">What F0Store asks it for</th></tr></thead>
       <tbody>
-        <tr><th scope="row">F-Droid</th><td><code>https://f-droid.org/repo</code></td><td>Its signed index, icons, screenshots, and the apps you install. On by default.</td></tr>
-        <tr><th scope="row">IzzyOnDroid</th><td><code>https://apt.izzysoft.de/fdroid/repo</code></td><td>The same, plus its public reproducible-build log (setting on by default). Its download counts (<code>dlstats.izzyondroid.org</code>) only if you turn them on. On by default.</td></tr>
-        <tr><th scope="row">F0Store (ours)</th><td><code>{REPO}</code></td><td>Its signed index and F0Store's own updates. On by default; no logs.</td></tr>
-        <tr><th scope="row">F-Droid Archive</th><td><code>https://f-droid.org/archive</code></td><td>Older app versions. Off unless you turn it on.</td></tr>
+        <tr><th scope="row">F0Store (ours)</th><td><code>{REPO}</code></td><td>Its signed index and F0Store's own updates. On by default — the only default. No logs.</td></tr>
+        <tr><th scope="row">F-Droid</th><td><code>https://f-droid.org/repo</code></td><td>Its signed index, icons, screenshots, and the apps you install. Opt-in: off until you enable it.</td></tr>
+        <tr><th scope="row">IzzyOnDroid</th><td><code>https://apt.izzysoft.de/fdroid/repo</code></td><td>The same, plus its public reproducible-build log (on by default when enabled). Its download counts (<code>dlstats.izzyondroid.org</code>) only if you turn them on. Opt-in: off until you enable it.</td></tr>
+        <tr><th scope="row">F-Droid Archive</th><td><code>https://f-droid.org/archive</code></td><td>Older app versions. Opt-in: off unless you turn it on.</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Every request is ordinary HTTPS and carries your IP address, as any web request does; F0Store adds no identifier. A repository may answer from a mirror it lists.</p>
+  <p>Turn a repository on in F0Store's settings (Repositories), and it stays on for that install. Every request is ordinary HTTPS and carries your IP address, as any web request does; F0Store adds no identifier. A repository may answer from a mirror it lists.</p>
 
   <h2>Names and terms</h2>
   <ul>

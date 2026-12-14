@@ -1,6 +1,7 @@
 #!/bin/bash
 # emulator.sh <apk dir> <screenshot dir>   (CI, on a booted emulator)
-# End to end: install F0Store, let it sync its three repositories, browse, search, install a pick (Open Camera) and
+# End to end: install F0Store, let it sync its repositories (F0Store on by default; the
+# test turns on F-Droid and IzzyOnDroid explicitly), browse, search, install a pick (Open Camera) and
 # update an app (an older F-Droid build of Markor installed first). A screenshot after every flow, the flows' own
 # screenshots, and a UI dump when a flow fails. The last checks ask the package manager, not the screen.
 set -uo pipefail
@@ -19,7 +20,7 @@ step() {   # step <name>: run tests/flows/<name>.yaml from the screenshot dir (t
   if (cd "$out" && maestro test "$root/tests/flows/$1.yaml"); then echo "PASS $1"; else echo "FAIL $1"; fail=1; dump "$1-fail"; fi
   shot "$1-end"
   # Maestro writes takeScreenshot files relative to its own idea of the working dir: gather them.
-  find "$root/tests" "$HOME/.maestro" "$out" -name '0[1-5][a-z]-*.png' -newer "$tmp/stamp" -exec cp -n {} "$out/" \; 2>/dev/null || true
+  find "$root/tests" "$HOME/.maestro" "$out" -name '0[0-5][a-z]-*.png' -newer "$tmp/stamp" -exec cp -n {} "$out/" \; 2>/dev/null || true
 }
 
 adb wait-for-device
@@ -28,6 +29,10 @@ adb install -r "$apk" || { echo "FAIL install F0Store"; exit 1; }
 echo "PASS install F0Store $(vc $pkg) ($(basename "$apk"))"
 adb shell appops set $pkg REQUEST_INSTALL_PACKAGES allow
 adb shell pm grant $pkg android.permission.POST_NOTIFICATIONS 2>/dev/null || true
+
+# F0Store now enables only its own repo by default; turn F-Droid/IzzyOnDroid on so the
+# catalog/browse/update flows still see the community apps (enabling triggers their sync).
+step 00-enable-community-repos
 
 # The update target: the oldest Markor build the F-Droid repository still serves (same signer as the newest).
 old=$(curl -fsS https://f-droid.org/api/v1/packages/net.gsantner.markor \

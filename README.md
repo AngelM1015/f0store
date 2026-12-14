@@ -1,7 +1,7 @@
 # F0Store
 
 F0Store is axi0's store of free and open-source Android apps. It installs and updates apps from repositories in the
-F-Droid format: the two big community repositories and our own, ready from the first start, plus the
+F-Droid format: our own repository ready from the first start, with the community repositories opt-in, plus the
 "axi0 picks" shelf: one free app for each everyday Google app ([PICKS.md](PICKS.md)).
 
 FOSS only: every app in the repositories F0Store ships with is free and open-source software, shown with its own
@@ -22,10 +22,10 @@ we changed, and when, is in [NOTICE.md](NOTICE.md). Thank you to the Droid-ify a
 
 | Repository | Address | Enabled |
 |---|---|---|
-| F-Droid | `https://f-droid.org/repo` | yes |
-| IzzyOnDroid | `https://apt.izzysoft.de/fdroid/repo` | yes |
-| F0Store (ours) | `https://axi0.tech/f0store/repo` | yes |
-| F-Droid Archive | `https://f-droid.org/archive` | off |
+| F0Store (ours) | `https://axi0.tech/f0store/repo` | yes — the only default |
+| F-Droid | `https://f-droid.org/repo` | off — opt-in |
+| IzzyOnDroid | `https://apt.izzysoft.de/fdroid/repo` | off — opt-in |
+| F-Droid Archive | `https://f-droid.org/archive` | off — opt-in |
 
 Any other repository can be added by its link or QR code, as in Droid-ify.
 
